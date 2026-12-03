@@ -1,19 +1,25 @@
-require("dotenv").config() ;
+// require("dotenv").config() ;
 
-const key = process.env.API_KEY ;
+// const key = process.env.API_KEY ;
 
 // get date for url query
 // const dateString = date() ;
 // console.log(dateString) ;
 
 // ?api_key=${key}
-const apiUrl = `https://science.nasa.gov/wp-json/wp/v2/apod-basic?api_key=${key}` ;
+// i think the new APOD API doesn't take the API key ?
+const apiUrl = `https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1` ;
 
 async function getAPOD () {
     try {
         // fetch resource and record response
         const response = await fetch(apiUrl);
         
+        // console.log(response) ;
+        // console.log(response.headers.get("X-RateLimit-Limit"))
+        // console.log(response.headers.get("X-RateLimit-Remaining"))
+        
+
         // throw error if things go bad
         if (!response.ok) {
             throw new Error (`response status : ${response.status}`) ;
@@ -21,11 +27,20 @@ async function getAPOD () {
 
         // convert to json and use text sent
         const result = await response.json() ;
-        console.log(result) ;
-        console.log(response.headers)
+        return result ;
     } catch (error) {
         console.error(error.message) ;
     }
+}
+
+async function addToHTML () {
+    const apod = await getAPOD() ;
+
+    document.getElementById("title").innerHTML = apod[0].title ;
+    document.getElementById("image").src = apod[0].hdurl ;
+    document.getElementById("explanation").innerHTML = apod[0].explanation ;
+    document.getElementById("link_to_og").href = apod[0].permalink ;
+    
 }
 
 // return string that can be uesd in API
@@ -41,11 +56,5 @@ function date () {
 
     return `${y}-${m}-${d}` ;   
 }
-
 // call function
-getAPOD() ; 
-
-// prolly says undefined because of the dotenv protection
-// console.log(apiKey) ;
-
-// GET https://science.nasa.gov/wp-json/wp/v2/apod-basic 
+addToHTML() ; 
