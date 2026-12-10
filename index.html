@@ -1,8 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang = "en">
     <head>
+        <!-- open graph content -->
+        <!-- open graphs info helps us control how our website appears on social media platforms -->
+        <!-- i'm assuming it is related to embed creations and shit -->
+        <meta property = "og:title" content = "My APOD Project">
+        <meta property = "og:type" content = "website">
+        <meta property = "og:image" content = "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg">
+        <!-- <meta property = "og:url" content = ""> kind of a work in progress ! add after hosting on github pages-->
+
+        <meta name = "description" content = "daily pictures of interesting astronomical things !" />
+        <meta charset = "utf-8" />
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0" />
+        <title>Astronomy Picture of the Day !</title>
         <link rel = "icon" href = "data:,">
+        <link rel = "stylesheet" href = "./styles.css">
         <!-- wait for the HTML to load, then use script -->
+        <!-- this is what the defer attribute does -->
         <script src = "script.js" defer></script>
     </head>
     <body>
@@ -10,8 +24,8 @@
         
         <img id = "image" src = "" />
 
-        <p id = "explanation"></p>
+        <p id = "explanation"></p>>
 
-        <a id = "link_to_og" href = ""></a>
+        <a id = "link_to_og" href = "">permalink to the original website !</a>
     </body>
 </html>
