@@ -36,7 +36,7 @@ async function getAPOD () {
 async function addToHTML () {
     const apod = await getAPOD() ;
 
-    document.getElementById("title").innerHTML = apod[0].title ;
+    document.getElementById("title").innerHTML += apod[0].title ;
     document.getElementById("image").src = apod[0].hdurl ;
     document.getElementById("explanation").innerHTML = apod[0].explanation ;
     document.getElementById("link_to_og").href = apod[0].permalink ;
